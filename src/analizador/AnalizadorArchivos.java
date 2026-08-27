@@ -48,6 +48,23 @@ public class AnalizadorArchivos {
         }
     }
 
+    public String buscarArchivos(File carpeta, String texto) {
+        String resultado = "";
+        File[] archivos = carpeta.listFiles();
+        if (archivos == null) {
+            return resultado;
+        }
+        String textoMinuscula = texto.toLowerCase();
+        for (File archivo : archivos) {
+            if (archivo.isDirectory()) {
+                resultado = resultado + buscarArchivos(archivo, texto);
+            } else if (archivo.getName().toLowerCase().contains(textoMinuscula)) {
+                resultado = resultado + archivo.getAbsolutePath() + "\n";
+            }
+        }
+        return resultado;
+    }
+
     public String resumen() {
         String texto = "";
         texto = texto + "TXT: " + txt + " archivos\n";
