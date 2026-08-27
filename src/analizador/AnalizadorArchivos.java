@@ -21,6 +21,42 @@ public class AnalizadorArchivos {
         otros = 0;
     }
 
+    public void contarArchivos(File carpeta) {
+        File[] archivos = carpeta.listFiles();
+        if (archivos == null) {
+            return;
+        }
+        for (File archivo : archivos) {
+            if (archivo.isDirectory()) {
+                contarArchivos(archivo);
+            } else {
+                clasificarArchivo(archivo.getName());
+            }
+        }
+    }
+
+    private void clasificarArchivo(String nombre) {
+        String nombreMinuscula = nombre.toLowerCase();
+        if (nombreMinuscula.endsWith(".txt")) {
+            txt++;
+        } else if (nombreMinuscula.endsWith(".java")) {
+            java++;
+        } else if (nombreMinuscula.endsWith(".pdf")) {
+            pdf++;
+        } else {
+            otros++;
+        }
+    }
+
+    public String resumen() {
+        String texto = "";
+        texto = texto + "TXT: " + txt + " archivos\n";
+        texto = texto + "JAVA: " + java + " archivos\n";
+        texto = texto + "PDF: " + pdf + " archivos\n";
+        texto = texto + "OTROS: " + otros + " archivos\n";
+        return texto;
+    }
+
     public int getTxt() {
         return txt;
     }
